@@ -1,20 +1,12 @@
 <?php
 require_once 'functions.php';
-if (file_exists('../license.php')) {
-    include '../license.php';
-}
+
 if (!file_exists('../.env')) {
     echo "The .env file does not exist in the main directory of your website. Upload the .env file from the script files to start the installation.";
     exit();
 }
 if (!is_writable('../.env')) {
     echo "The .env file is not writable. Please set the file permissions of this file to 0644 or 0755.";
-    exit();
-}
-
-$whitelist = array('127.0.0.1', '::1');
-if (in_array($_SERVER['REMOTE_ADDR'], $whitelist)) {
-    header("Location: system-requirements.php?license_code=localhost-license" . "&purchase_code=1234");
     exit();
 }
 
